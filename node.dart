@@ -1,73 +1,42 @@
 class Node {
-  String value;
-  List<Node> children = [];
-  bool isEndOfWord = false;
+  String? char;
+  int freq;
+  Node? left;
+  Node? right;
 
-  Node(this.value);
-
-  void addChild(Node child) {
-    if(!children.any((element) => element.value == child.value,)) children.add(child);
-  }
-
-  Node? getChild(String target) {
-    for (var child in children) {
-      if(child.value == target) return child;
-    }
-  }
+  Node(this.char,this.freq,[this.left,this.right]);
 }
 
 
 void afficher(Node node, [int niveau = 0]) {
-  print('${'  ' * niveau}- ${node.value}');
-
-  for (var enfant in node.children) {
-    afficher(enfant, niveau + 1);
-  }
-}
-
-bool search(Node node, String target) {
-  if(node.value == target) return true;
-  for (var enfant in node.children){
-   if(search(enfant, target)) return true;
-  }
-  return false;
+  print('${'  ' * niveau}- ${node.char}');
+  if(!(node.left == null)) afficher(node.left!, niveau + 1);
+  if(!(node.right == null)) afficher(node.right!, niveau + 1);
 }
 
 
-bool searchWord(Node node, String target) {
-  Node current = node;
-  for (var letter in target.split('')){
-    Node? child = current.getChild(letter);
-    if(child == null) return false;
-    current = child;
+Node buildHuffman(Map<String, int> frequencies){
+  List<Node> nodes = frequencies.entries.map((e) => Node(e.key, e.value),).toList();
+  
+  while(nodes.length > 1) {
+    nodes.sort((a, b) => a.freq.compareTo(b.freq),);
+    Node left = nodes.removeAt(0);
+    Node right = nodes.removeAt(0);
+    
+    Node parent = Node(null, left.freq + right.freq,left,right);
+
+    nodes.add(parent);
   }
-  return current.isEndOfWord;
+  return nodes.first;
 }
 
-
-
-void ajouterMot(Node node,String value) {
-  Node current = node;
-  for (var letter in value.split('')){
-    Node? child = current.getChild(letter);
-    if(child == null) {
-      child = Node(letter);
-      current.addChild(child);
+void generateCode(Node node,Map<String,String> codes,String code) {
+    if (node.char != null){
+      codes[node.char!] = code;
+      return;
     }
-    current = child;
-  }
-  current.isEndOfWord = true;
+
+    if(node.left != null) generateCode(node.left!, codes, code + '0' );
+    if(node.right != null) generateCode(node.right!, codes, code + '1' );
 }
 
-void retirerMot(Node node,String value) {
-  Node current = node;
-  for (var letter in value.split('')){
-    Node? child = current.getChild(letter);
-    if(child == null) {
-      child = Node(letter);
-      current.addChild(child);
-    }
-    current = child;
-  }
-  current.isEndOfWord = true;
-}
