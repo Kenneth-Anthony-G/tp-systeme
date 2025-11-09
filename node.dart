@@ -36,7 +36,7 @@ bool searchWord(Node node, String target) {
   return current.isEndOfWord;
 }
 
-void ajouterMot(Node node, String value, int niveau) {
+void ajouterMot(Node node, String value, [int niveau = 0]) {
   Node current = node;
   if (niveau >= value.length) {
     current.isEndOfWord = true;

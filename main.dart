@@ -11,10 +11,10 @@ void main() {
 
   Node racine = Node('Racine');
 
-  ajouterMot(racine, 'manger',0);
-  ajouterMot(racine, 'dormir',0);
-  ajouterMot(racine, 'boire',0);
-  ajouterMot(racine, 'boirereru',0);
+  ajouterMot(racine, 'manger');
+  ajouterMot(racine, 'dormir');
+  ajouterMot(racine, 'boire');
+  ajouterMot(racine, 'boirereru');
 
   afficher(racine);
 
