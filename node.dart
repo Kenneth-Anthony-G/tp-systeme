@@ -42,9 +42,11 @@ bool searchWord(Node node, String target) {
 
 void ajouterMot(Node node,String value) {
   Node current = node;
-  for (var letter in value.split('')){
-    Node? child = current.getChild(letter);
-    if(child == null) {
+  for (int i = 0; i < value.length; i++) {
+    var letter = value[i];
+    var child = current.getChild(letter);
+
+    if (child == null) {
       child = Node(letter);
       current.addChild(child);
     }
@@ -55,11 +57,12 @@ void ajouterMot(Node node,String value) {
 
 void retirerMot(Node node,String value) {
   Node current = node;
-  for (var letter in value.split('')){
-    Node? child = current.getChild(letter);
-    if(child == null) {
+  for (int i = 0; i < value.length; i++) {
+    var letter = value[i];
+    var child = current.getChild(letter);
+
+    if (child == null) {
       child = Node(letter);
-      current.addChild(child);
     }
     current = child;
   }
