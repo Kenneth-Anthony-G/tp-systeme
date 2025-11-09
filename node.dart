@@ -6,17 +6,17 @@ class Node {
   Node(this.value);
 
   void addChild(Node child) {
-    if(!children.any((element) => element.value == child.value,)) children.add(child);
+    if (!children.any((element) => element.value == child.value))
+      children.add(child);
   }
 
   Node? getChild(String target) {
     for (var child in children) {
-      if(child.value == target) return child;
+      if (child.value == target) return child;
     }
     return null;
   }
 }
-
 
 void afficher(Node node, [int niveau = 0]) {
   print('${'  ' * niveau}- ${node.value}');
@@ -26,38 +26,36 @@ void afficher(Node node, [int niveau = 0]) {
   }
 }
 
-
-
 bool searchWord(Node node, String target) {
   Node current = node;
-  for (var letter in target.split('')){
+  for (var letter in target.split('')) {
     Node? child = current.getChild(letter);
-    if(child == null) return false;
+    if (child == null) return false;
     current = child;
   }
   return current.isEndOfWord;
 }
 
-
-
-void ajouterMot(Node node,String value) {
+void ajouterMot(Node node, String value, int niveau) {
   Node current = node;
-  for (var letter in value.split('')){
-    Node? child = current.getChild(letter);
-    if(child == null) {
-      child = Node(letter);
-      current.addChild(child);
-    }
-    current = child;
+  if (niveau >= value.length) {
+    current.isEndOfWord = true;
+    return;
   }
-  current.isEndOfWord = true;
+  Node? child = current.getChild(value[niveau]);
+  if (child == null) {
+    child = Node(value[niveau]);
+    current.children.add(child);
+  }
+  current = child;
+  ajouterMot(current, value, niveau + 1);
 }
 
-void retirerMot(Node node,String value) {
+void retirerMot(Node node, String value) {
   Node current = node;
-  for (var letter in value.split('')){
+  for (var letter in value.split('')) {
     Node? child = current.getChild(letter);
-    if(child == null) {
+    if (child == null) {
       child = Node(letter);
       current.addChild(child);
     }

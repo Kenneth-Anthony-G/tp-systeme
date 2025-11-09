@@ -11,29 +11,12 @@ void main() {
 
   Node racine = Node('Racine');
 
-  ajouterMot(racine, 'manger');
-  ajouterMot(racine, 'dormir');
-  ajouterMot(racine, 'boire');
-  ajouterMot(racine, 'boirereru');
+  ajouterMot(racine, 'manger',0);
+  ajouterMot(racine, 'dormir',0);
+  ajouterMot(racine, 'boire',0);
+  ajouterMot(racine, 'boirereru',0);
 
   afficher(racine);
-
-  print(searchWord(racine, 'mang'));
-  print(searchWord(racine, 'manger'));
-  print(searchWord(racine, 'boire'));
-  print(searchWord(racine, 'boirer'));
-  print(searchWord(racine, 'dormir'));
-  print(searchWord(racine, 'boirereru'));
-
-  retirerMot(racine, 'boirereru');
-
-  print(searchWord(racine, 'boirereru'));
-
-  print(searchWord(racine, 'boirereru'));
-  ajouterMot(racine, 'boirereru');
-
-  print(searchWord(racine, 'boirereru'));
-
 
 
 }
