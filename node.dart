@@ -13,6 +13,7 @@ class Node {
     for (var child in children) {
       if(child.value == target) return child;
     }
+    return null;
   }
 }
 
@@ -25,13 +26,6 @@ void afficher(Node node, [int niveau = 0]) {
   }
 }
 
-bool search(Node node, String target) {
-  if(node.value == target) return true;
-  for (var enfant in node.children){
-   if(search(enfant, target)) return true;
-  }
-  return false;
-}
 
 
 bool searchWord(Node node, String target) {
@@ -69,5 +63,5 @@ void retirerMot(Node node,String value) {
     }
     current = child;
   }
-  current.isEndOfWord = true;
+  current.isEndOfWord = false;
 }

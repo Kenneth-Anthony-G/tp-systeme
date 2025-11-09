@@ -23,6 +23,17 @@ void main() {
   print(searchWord(racine, 'boire'));
   print(searchWord(racine, 'boirer'));
   print(searchWord(racine, 'dormir'));
+  print(searchWord(racine, 'boirereru'));
+
+  retirerMot(racine, 'boirereru');
+
+  print(searchWord(racine, 'boirereru'));
+
+  print(searchWord(racine, 'boirereru'));
+  ajouterMot(racine, 'boirereru');
+
+  print(searchWord(racine, 'boirereru'));
+
 
 
 }
