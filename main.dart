@@ -1,22 +1,30 @@
+import 'couple.dart';
 import 'node.dart';
 
 
 void main() {
+ int n = 4;
+  Couple reine = Couple(2, 1);
 
-  Node noeud1 = Node('Racine');
-  Node noeud2 = Node('Feuille');
+  Set<Couple> sol = giveBlackList(reine, n);
 
-  print(noeud1.value); // affiche : Racine
-  print(noeud2.value); // affiche : Feuille
+  print('nombre de solution : ${sol.length}');
 
-  Node racine = Node('Racine');
+  for (Couple c in sol) {
+    print('$c\n');
 
-  ajouterMot(racine, 'manger');
-  ajouterMot(racine, 'dormir');
-  ajouterMot(racine, 'boire');
-  ajouterMot(racine, 'boirereru');
+  }
+  for ()
 
-  afficher(racine);
 
+}
+
+void givePosition(List<Couple> blackList,Node tree,int n,[int niveau = 0]){
+ if(niveau == n){
+  return;
+ }
+ for (int i = 0; i < n; i++) {
+  if
+ }
 
 }
