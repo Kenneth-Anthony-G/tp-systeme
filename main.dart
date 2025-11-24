@@ -14,17 +14,23 @@ void main() {
     print('$c\n');
 
   }
-  for ()
-
 
 }
 
 void givePosition(List<Couple> blackList,Node tree,int n,[int niveau = 0]){
+ Node current = tree;
+ List<Couple> blackListCop = blackList;
  if(niveau == n){
   return;
  }
  for (int i = 0; i < n; i++) {
-  if
+  Couple reine = Couple(n, i);
+  if(!blackList.contains(reine)){
+   Node child = Node(reine);
+   current.addChild(child);
+   blackListCop += giveBlackList(reine, n).toList();
+   current = child;
+  }
  }
 
 }

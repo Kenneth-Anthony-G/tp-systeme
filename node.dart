@@ -1,8 +1,7 @@
 import 'couple.dart';
 
 class Node {
-  String value;
-  Couple? reine;
+  Couple value;
   List<Node> children = [];
   bool isEndOfWord = false;
 
@@ -13,7 +12,7 @@ class Node {
       children.add(child);
   }
 
-  Node? getChild(String target) {
+  Node? getChild(Couple target) {
     for (var child in children) {
       if (child.value == target) return child;
     }
