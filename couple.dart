@@ -18,21 +18,19 @@ class Couple {
     return Object.hash(i, j);
   }
 }
-
-
-Set<Couple> giveBlackList(Couple reine,int n) {
+// Function who return all position the queen can take
+Set<Couple> giveBlackList(Couple queen,int n) {
   List<Couple> vertical =[];
   List<Couple> horizontal =[];
   List<Couple> diagonal =[];
 
-  int i = reine.i;
-  int j = reine.j;
+  int i = queen.i;
+  int j = queen.j;
 
   for (int k = 0; k < n; k++) {
     horizontal.add(Couple(k, j));
     vertical.add(Couple(i, k));
   }
-
 
   for (int k = 1; i + k < n && j + k < n; k++) {
     Couple c = Couple(i + k, j + k);

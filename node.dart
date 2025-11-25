@@ -4,7 +4,7 @@ class Node {
   Couple? value;
   String? title;
   List<Node> children = [];
-  bool isEndOfWord = false;
+  bool isEnd = false;
 
   Node(this.value);
 

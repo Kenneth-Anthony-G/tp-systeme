@@ -2,39 +2,59 @@ import 'couple.dart';
 import 'node.dart';
 
 void main() {
+  // n is the queen number
   int n = 8;
-  Couple reine = Couple(2, 1);
 
-  Set<Couple> sol = giveBlackList(reine, n);
+  Node root = Node.T('Racine');
+  findQueenSolution([], root, n);
+  print(root);
 
-  print('nombre de solution : ${sol.length}');
-
-  for (Couple c in sol) {
-    print('$c\n');
-  }
-
-  Node racine = Node.T('Racine');
-  findQueenSolution([], racine, n);
-  print(racine);
+  allSolution(root);
 
 }
 
-void findQueenSolution(List<Couple> blackList, Node tree, int n, [int niveau = 0]) {
-  if (niveau == n ) {
+void findQueenSolution(List<Couple> blackList, Node root, int n, [int level = 0]) {
+  if (level == n ) {
+    root.isEnd = true;
     return;
   }
   for (int i = 0; i < n; i++) {
-    Couple reine = Couple(niveau, i);
+    Couple reine = Couple(level, i);
     if(blackList.contains(reine)) continue;
-    var child = tree.getChild(reine);
+    var child = root.getChild(reine);
 
     if (child == null){
         child = Node(reine);
-        tree.addChild(child);
+        root.addChild(child);
     }
     List<Couple> nextBlacklist = List.from(blackList)
       ..addAll(giveBlackList(reine, n));
 
-    findQueenSolution(nextBlacklist, child, n, niveau + 1);
+    findQueenSolution(nextBlacklist, child, n, level + 1);
+  }
+}
+
+
+void allSolution(Node root) {
+  List<List<Couple>> sol= [];
+  void dfs(Node node,List<Couple> path) {
+    if(node.value != null){
+      path = [...path, node.value!];
+    }
+    if(node.isEnd == true) {
+      sol.add(path);
+      return;
+    }
+    for (var child in node.children) {
+      dfs(child, path);
+    }
+  }
+
+  dfs(root, []);
+
+  for (int i = 0; i < sol.length; i++) {
+  print('Solution ${i + 1}\n');
+  print(sol[i]);
+  print('\n');
   }
 }
