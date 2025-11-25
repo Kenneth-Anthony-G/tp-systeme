@@ -2,7 +2,7 @@ import 'couple.dart';
 import 'node.dart';
 
 void main() {
-  int n = 4;
+  int n = 8;
   Couple reine = Couple(2, 1);
 
   Set<Couple> sol = giveBlackList(reine, n);
@@ -12,39 +12,29 @@ void main() {
   for (Couple c in sol) {
     print('$c\n');
   }
+
+  Node racine = Node.T('Racine');
+  findQueenSolution([], racine, n);
+  print(racine);
+
 }
 
-void givePosition(List<Couple> blackList, Node tree, int n, [int niveau = 0]) {
-  Node current = tree;
-  List<Couple> blackListCop = blackList;
-  if (niveau == n) {
+void findQueenSolution(List<Couple> blackList, Node tree, int n, [int niveau = 0]) {
+  if (niveau == n ) {
     return;
   }
   for (int i = 0; i < n; i++) {
-    Couple reine = Couple(n, i);
-    if (!blackList.contains(reine)) {
-      var child = current.getChild(reine);
-      if (child == null){
+    Couple reine = Couple(niveau, i);
+    if(blackList.contains(reine)) continue;
+    var child = tree.getChild(reine);
+
+    if (child == null){
         child = Node(reine);
-        current.addChild(child);
-        blackListCop += giveBlackList(reine, n).toList();
-      }
-      current = child;
+        tree.addChild(child);
     }
-  }
-}
+    List<Couple> nextBlacklist = List.from(blackList)
+      ..addAll(giveBlackList(reine, n));
 
-void ajouterMot(Node node, String value) {
-  Node current = node;
-  for (int i = 0; i < value.length; i++) {
-    var letter = value[i];
-    var child = current.getChild(letter);
-
-    if (child == null) {
-      child = Node(letter);
-      current.addChild(child);
-    }
-    current = child;
+    findQueenSolution(nextBlacklist, child, n, niveau + 1);
   }
-  current.isEndOfWord = true;
 }
